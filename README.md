@@ -4,13 +4,13 @@
 <div align="center">
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Swing](https://img.shields.io/badge/GUI-Java%20Swing-blue?style=for-the-badge)
+![Java Swing](https://img.shields.io/badge/GUI-Java%20Swing-blue?style=for-the-badge)
 ![Concurrency](https://img.shields.io/badge/Concept-Multithreading-purple?style=for-the-badge)
-![Project](https://img.shields.io/badge/Type-Desktop%20Application-success?style=for-the-badge)
+![Desktop App](https://img.shields.io/badge/Type-Desktop%20Application-success?style=for-the-badge)
 
-**A Multithreaded Desktop Download Manager Built with Java**
+**A Java Desktop Application for Managing Multiple File Downloads Concurrently**
 
-A Java-based desktop application designed to manage multiple file downloads simultaneously through an interactive graphical interface. It provides concurrent HTTP downloading, real-time progress monitoring, download status tracking, and automatic file management for a smooth downloading experience.
+Smart Download Manager provides a graphical way to start and monitor multiple HTTP downloads. Built with Java Swing and AWT, it combines concurrent task execution, download progress tracking, HTTP communication, and local file handling.
 
 </div>
 
@@ -19,39 +19,36 @@ A Java-based desktop application designed to manage multiple file downloads simu
 ## Table of Contents
 
 - [Overview](#overview)
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [How It Works](#how-it-works)
 - [Core Components](#core-components)
-- [Concurrency and Download Management](#concurrency-and-download-management)
-- [Installation and Setup](#installation-and-setup)
-- [Usage](#usage)
+- [Concurrency Design](#concurrency-design)
+- [Getting Started](#getting-started)
+- [How to Use](#how-to-use)
 - [Testing](#testing)
 - [Learning Outcomes](#learning-outcomes)
 - [Future Improvements](#future-improvements)
-- [About the Project](#about-the-project)
+- [About](#about)
 
 ---
 
 ## Overview
 
-**Smart Download Manager** is a Java desktop application that allows users to download multiple files from HTTP URLs simultaneously.
+**Smart Download Manager** is a Java-based desktop application that allows users to download multiple files from HTTP URLs without waiting for each download to finish before starting another.
 
-Instead of downloading files one at a time, the application manages multiple download tasks concurrently. Each task handles its own HTTP connection and provides progress information that can be monitored through the graphical interface.
+Each download is handled as an independent task. The application coordinates these tasks and displays their progress and status through a graphical interface.
 
-The application uses **Java Swing and AWT** to provide an interactive desktop experience, while its downloading components handle HTTP requests, file saving, and download progress management.
+This project was developed as part of the **Software Construction & Development** course, focusing on practical software engineering concepts such as object-oriented programming, multithreading, concurrency, GUI development, HTTP communication, file handling, and testing.
 
-This project was developed as part of the **Software Construction & Development** course, focusing on practical software engineering concepts such as object-oriented programming, multithreading, concurrency, GUI development, and unit testing.
-
-## Key Features
+## Features
 
 ### 1. Concurrent Downloads
 
 - Download multiple files simultaneously.
-- Handle individual HTTP download operations.
-- Manage multiple download tasks independently.
-- Improve download efficiency through concurrent execution.
+- Handle each download as an independent task.
+- Execute multiple download operations concurrently.
 
 ### 2. Real-Time Progress Tracking
 
@@ -71,29 +68,29 @@ This project was developed as part of the **Software Construction & Development*
 
 - Automatically saves downloaded files.
 - Uses a designated local downloads directory.
-- Organizes downloaded content in a consistent location.
+- Handles downloaded content through Java I/O operations.
 
 ### 5. Download Status Monitoring
 
-- Maintains the current status of individual downloads.
+- Maintains the status of individual downloads.
 - Tracks download progress.
-- Provides visibility into the state of download operations.
+- Displays completion information.
 
 ### 6. API Testing Utility
 
 - Includes a dedicated API testing utility.
-- Helps test and validate download API endpoints.
-- Supports verification of HTTP download functionality.
+- Helps test HTTP download functionality.
+- Supports verification of HTTP communication.
 
 ### 7. Unit Testing
 
-- Includes unit tests for core downloading functionality.
+- Includes tests for core downloading functionality.
 - Helps verify the correctness of download operations.
 - Supports more reliable application development.
 
 ---
 
-## Tech Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -102,7 +99,8 @@ This project was developed as part of the **Software Construction & Development*
 | Java AWT | GUI components and rendering support |
 | HTTP Connections | Communication with remote download sources |
 | Multithreading / Concurrency | Handling multiple downloads simultaneously |
-| JUnit / Testing Framework | Unit testing of core functionality, if configured |
+| Java I/O | Reading and saving downloaded files |
+| Testing Framework | Testing core application functionality |
 
 ### Core Concepts Applied
 
@@ -141,13 +139,13 @@ Smart-Download-Manager/
 
 | File | Responsibility |
 |---|---|
-| `MainGui.java` | Application entry point and graphical interface layout. |
+| `MainGui.java` | Provides the main graphical interface and application entry point. |
 | `DownloadManager.java` | Manages and coordinates multiple download operations. |
 | `HttpDownloadTask.java` | Handles individual HTTP download tasks. |
 | `DownloadStatus.java` | Maintains download status and progress information. |
-| `ProgressBarRender.java` | Renders download progress bars inside the GUI table. |
-| `ApiTester.java` | Provides utilities for testing and validating download API endpoints. |
-| `DownloaderTest.java` | Contains unit tests for the core downloading functionality. |
+| `ProgressBarRender.java` | Renders progress bars inside the GUI table. |
+| `ApiTester.java` | Provides utilities for testing HTTP download functionality. |
+| `DownloaderTest.java` | Contains tests for the core downloading functionality. |
 
 ## How It Works
 
@@ -156,41 +154,41 @@ The application follows a modular workflow in which the graphical interface comm
 ### Application Workflow
 
 ```text
-       User Interface
-             |
-             v
-      Enter Download URL
-             |
-             v
-       Download Manager
-             |
-             v
-       Create Download Task
-             |
-             v
-       HTTP Connection
-             |
-             v
-       Download File Data
-             |
-             v
-      Update Download Status
-             |
-             v
-      Update Progress Table
-             |
-             v
-       Save File Locally
-             |
-             v
-       Download Completed
+          User Interface
+                |
+                v
+         Enter HTTP URL
+                |
+                v
+         Download Manager
+                |
+                v
+        Create Download Task
+                |
+                v
+          HTTP Connection
+                |
+                v
+         Read File Data
+                |
+                v
+        Save File Locally
+                |
+                v
+       Update Download Status
+                |
+                v
+        Update Progress Table
+                |
+                v
+        Download Completed
 ```
 
 ### Step-by-Step Process
 
 **1. User Interaction**
 
-The user interacts with the graphical interface to initiate a download.
+The user enters the URL of the file they want to download through the graphical interface.
 
 **2. Download Request Management**
 
@@ -206,7 +204,7 @@ The task establishes an HTTP connection with the remote file source and retrieve
 
 **5. Concurrent Execution**
 
-Multiple download tasks can execute concurrently, allowing users to download several files without waiting for each previous download to finish.
+Multiple download tasks can execute concurrently, allowing users to download several files without waiting for previous downloads to finish.
 
 **6. Progress Monitoring**
 
@@ -222,18 +220,18 @@ After a successful download, the file is saved in the designated local downloads
 
 The central component responsible for coordinating download operations.
 
-Its main responsibilities include:
+Responsibilities:
 
 - Managing download requests.
 - Coordinating individual download tasks.
 - Supporting multiple concurrent downloads.
-- Maintaining communication between download operations and the application.
+- Managing communication between download operations and the application.
 
 ### HttpDownloadTask
 
 Handles the downloading process for an individual file.
 
-Its responsibilities include:
+Responsibilities:
 
 - Establishing HTTP connections.
 - Retrieving file data.
@@ -263,40 +261,37 @@ The main graphical interface of the application.
 
 It provides the interface through which users interact with the download manager and monitor ongoing download operations.
 
-## Concurrency and Download Management
+## Concurrency Design
 
 One of the main technical concepts implemented in this project is **concurrent download execution**.
 
 Traditional sequential downloading processes one file at a time. This application supports multiple independent download tasks running concurrently.
 
-For example:
-
 ```text
-Download Manager
-       |
-       +------ Download Task 1
-       |              |
-       |              v
-       |          File A
-       |
-       +------ Download Task 2
-       |              |
-       |              v
-       |          File B
-       |
-       +------ Download Task 3
-                      |
-                      v
-                   File C
+                 Download Manager
+                  /      |      \
+                 /       |       \
+                v        v        v
+           Download  Download  Download
+             Task 1     Task 2     Task 3
+                |        |          |
+                v        v          v
+             File A    File B     File C
 ```
 
 Each task handles its own download operation, while the application monitors the progress of all active tasks through the graphical interface.
 
 This demonstrates practical use of Java concurrency and independent task management.
 
-## Installation and Setup
+## Getting Started
 
 Follow these steps to run the application locally.
+
+### Requirements
+
+- Java Development Kit (JDK).
+- A Java IDE or terminal.
+- Internet connection for accessing remote download URLs.
 
 ### 1. Clone the Repository
 
@@ -312,6 +307,8 @@ cd smart-download-manager
 
 ### 3. Compile the Java Files
 
+If all Java files are in the same directory and no external dependencies are required:
+
 ```bash
 javac *.java
 ```
@@ -322,21 +319,21 @@ javac *.java
 java MainGui
 ```
 
-**Note:** These commands assume the source files are in the same directory and that the project does not require additional external dependencies or build configuration. If your project uses packages or a build tool, adjust the commands accordingly.
+**Note:** These commands assume that the source files are in the same directory and use the default package. If the project uses packages or external dependencies, adjust the commands accordingly.
 
-## Usage
+## How to Use
 
 After launching the application:
 
 1. Open the Smart Download Manager desktop interface.
-2. Provide the HTTP URL of the file you want to download.
+2. Enter a valid HTTP URL of the file you want to download.
 3. Start the download operation.
 4. Add additional download requests to download multiple files concurrently.
 5. Monitor individual download progress through the progress table.
 6. Check the download status through the interface.
 7. Access completed files from the designated local downloads directory.
 
-**Note:** The application is designed for HTTP-based downloads. Actual download availability depends on the accessibility and compatibility of the provided URL.
+**Note:** Actual download availability depends on the accessibility and compatibility of the provided URL.
 
 ## Testing
 
@@ -344,11 +341,11 @@ The project includes dedicated testing components to help verify its downloading
 
 ### ApiTester.java
 
-Used to test and validate download API endpoints and HTTP download functionality.
+Provides utilities for testing HTTP download behavior and related functionality.
 
 ### DownloaderTest.java
 
-Contains unit tests for verifying the core downloader functionality.
+Contains tests for verifying the core downloader functionality.
 
 Testing helps ensure that the main downloading components behave as expected and that changes do not unintentionally break existing functionality.
 
@@ -383,7 +380,7 @@ The application can be extended with additional features to improve its function
 - **File Validation:** Verify downloaded files using file size or checksum validation.
 - **Improved Error Handling:** Display meaningful messages for invalid URLs, connection failures, and interrupted downloads.
 
-## About the Project
+## About
 
 Smart Download Manager was developed as part of the **Software Construction & Development** course.
 
