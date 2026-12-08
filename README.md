@@ -1,6 +1,6 @@
 # 📥 Smart Download Manager
 
-::: {align="center"}
+
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Java
 Swing](https://img.shields.io/badge/GUI-Java%20Swing-007396?style=for-the-badge)
@@ -535,7 +535,6 @@ software testing.
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
 **Built with Java ☕**
 
 *Applying Software Engineering Concepts to Real-World Applications.*
