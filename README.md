@@ -5,16 +5,17 @@
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Java Swing](https://img.shields.io/badge/GUI-Java%20Swing-007396?style=for-the-badge)
-![AWT](https://img.shields.io/badge/Toolkit-Java%20AWT-5382A1?style=for-the-badge)
+![Java AWT](https://img.shields.io/badge/Toolkit-Java%20AWT-5382A1?style=for-the-badge)
 ![Multithreading](https://img.shields.io/badge/Concept-Multithreading-7952B3?style=for-the-badge)
 ![HTTP](https://img.shields.io/badge/Networking-HTTP-198754?style=for-the-badge)
+![Java I/O](https://img.shields.io/badge/File%20Handling-Java%20I%2FO-ED8B00?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Developed-success?style=for-the-badge)
 
-**A Java-based desktop application for downloading and managing multiple files concurrently.**
+**A multithreaded Java desktop application designed to download and manage multiple files concurrently.**
 
-Smart Download Manager provides a centralized graphical interface for starting multiple HTTP downloads, monitoring individual progress, and tracking download statuses in real time.
+Smart Download Manager provides a centralized graphical interface for initiating multiple HTTP downloads, monitoring individual progress, and tracking download statuses in real time.
 
-**Demonstrating practical applications of multithreading, concurrent execution, HTTP communication, file handling, and object-oriented programming.**
+Built to demonstrate practical software engineering concepts, including **multithreading, concurrent execution, HTTP communication, file handling, and object-oriented programming.**
 
 </div>
 
@@ -44,15 +45,23 @@ Smart Download Manager provides a centralized graphical interface for starting m
 
 ## 📌 Overview
 
-Smart Download Manager is a Java desktop application developed to simplify the process of downloading multiple files from HTTP URLs.
+Smart Download Manager is a Java-based desktop application developed to simplify and organize the process of downloading multiple files from HTTP URLs.
 
-Traditional sequential downloading requires users to wait for one download to finish before starting another. This application addresses that limitation by using **multithreading**, allowing multiple download operations to execute independently.
+Traditional downloading approaches often require users to manage download operations individually. When multiple files need to be downloaded, handling each operation separately can become time-consuming and inconvenient.
 
-Each download is handled as a separate task, making it possible to monitor individual progress and download statuses through a centralized graphical interface.
+This project addresses that limitation through **multithreading**, allowing multiple download tasks to execute concurrently rather than waiting for one download to finish before starting another.
 
-The application combines Java Swing and AWT for its user interface, HTTP connections for remote file communication, and Java I/O for saving downloaded files locally.
+Each download operates independently and maintains its own progress information, while a centralized graphical interface provides an organized view of active download operations.
 
-Developed as part of the **Software Construction & Development** course, the project demonstrates how fundamental software engineering and programming concepts can be applied to a practical desktop application.
+The application combines:
+
+- **Java Swing and AWT** for desktop GUI development.
+- **Multithreading** for concurrent download execution.
+- **HTTP Connections** for communication with remote file sources.
+- **Java I/O** for reading and saving downloaded files.
+- **Object-Oriented Programming** for modular application design.
+
+Developed as part of the **Software Construction & Development** course, this project demonstrates how fundamental programming and software engineering concepts can be combined to build a practical desktop application.
 
 ### What This Project Demonstrates
 
@@ -69,18 +78,20 @@ Developed as part of the **Software Construction & Development** course, the pro
 
 ## 🎯 Problem Statement
 
-Downloading multiple files individually can become time-consuming when each download must be completed before another begins.
+Downloading multiple files individually can become inefficient when users have to wait for one operation to complete before starting another.
 
-Managing several downloads separately also makes it difficult to monitor their progress, identify their statuses, and organize downloaded files.
+Managing several downloads separately also makes it difficult to monitor their progress, identify their current statuses, and organize downloaded files.
 
-Smart Download Manager addresses these challenges through a centralized desktop application that provides:
+Smart Download Manager addresses these challenges by providing a centralized desktop application that supports:
 
 - Concurrent downloading of multiple files.
 - Independent execution of download tasks.
-- Individual progress monitoring.
+- Individual download progress monitoring.
 - Visual download status indicators.
-- Automatic saving of downloaded files to local storage.
+- Automatic saving of downloaded files.
 - A graphical interface for managing download operations.
+
+The main goal is to make multiple file downloads easier to manage through concurrent execution and centralized monitoring.
 
 ---
 
@@ -93,9 +104,10 @@ The primary objectives of this project are:
 3. Apply object-oriented programming principles.
 4. Establish HTTP connections with remote file sources.
 5. Handle file downloading and local storage operations.
-6. Display download progress through a graphical interface.
+6. Display individual download progress through a graphical interface.
 7. Organize application functionality into reusable components.
 8. Test and validate important downloading operations.
+9. Improve understanding of concurrent programming and desktop application development.
 
 ---
 
@@ -103,31 +115,31 @@ The primary objectives of this project are:
 
 ### 1. Concurrent File Downloads
 
-<badge color="success">Core Feature</badge>
+**Core functionality:** The application allows multiple file downloads to execute independently rather than processing them sequentially.
 
-The application supports multiple download operations running independently instead of processing files one after another.
-
-**Capabilities:**
+**Key capabilities:**
 - Download multiple files simultaneously.
 - Execute each download as an independent task.
 - Use multithreading for concurrent execution.
 - Start additional downloads while existing tasks are running.
+- Manage multiple download operations through one application.
 
 ### 2. Real-Time Progress Monitoring
 
-Users can monitor the progress of individual download operations through the graphical interface.
+Users can monitor individual download operations through the graphical interface.
 
-**Capabilities:**
+**Key capabilities:**
 - Display download information in a structured table.
 - Show individual progress indicators.
 - Track the progress of active downloads.
 - Display download status information.
+- Monitor multiple downloads independently.
 
 ### 3. Interactive Desktop Interface
 
 The application provides a graphical user interface developed using Java Swing and AWT.
 
-**Capabilities:**
+**Key capabilities:**
 - Desktop-based graphical interface.
 - Centralized download management.
 - Structured download information table.
@@ -136,29 +148,30 @@ The application provides a graphical user interface developed using Java Swing a
 
 ### 4. Automatic File Management
 
-Downloaded content is saved to local storage using Java I/O operations.
+Downloaded content is saved to local storage through Java I/O operations.
 
-**Capabilities:**
+**Key capabilities:**
 - Create local files.
 - Write downloaded data to storage.
 - Save downloaded content in a designated directory.
-- Manage file output operations.
+- Handle file output operations.
 
 ### 5. Independent Download Status
 
 Each download maintains its own progress and status information.
 
-**Capabilities:**
+**Key capabilities:**
 - Monitor individual download operations.
-- Track download progress separately.
-- Display completion and current status information.
+- Track progress separately.
+- Display current download status.
+- Identify completed download operations.
 - Keep multiple download operations organized.
 
 ### 6. HTTP Communication Testing
 
 The project includes a dedicated API testing utility to help validate communication with remote file sources.
 
-**Capabilities:**
+**Key capabilities:**
 - Test HTTP communication.
 - Validate connections to remote resources.
 - Help verify downloading functionality.
@@ -167,7 +180,7 @@ The project includes a dedicated API testing utility to help validate communicat
 
 The project includes tests for important parts of the downloading functionality.
 
-**Capabilities:**
+**Key capabilities:**
 - Validate core download operations.
 - Test important application functionality.
 - Support application reliability through automated testing.
@@ -203,64 +216,62 @@ The application combines Java desktop development, networking, file handling, an
 
 ## 🏗️ System Architecture
 
-Smart Download Manager follows a modular architecture in which different components handle the user interface, download coordination, individual download execution, and progress monitoring.
+Smart Download Manager follows a modular architecture in which separate components handle the graphical interface, download coordination, individual download execution, and progress monitoring.
 
-The `MainGui` provides the graphical interface and receives user interactions.
-
-The `DownloadManager` coordinates multiple download operations, while individual `DownloadTask` instances handle their respective HTTP connections, file transfers, and progress updates.
+The architecture separates user interaction from the actual downloading process, making the application easier to organize and maintain.
 
 ### High-Level Architecture
 
 ```text
-                   +----------------------+
-                   |         User         |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |       MainGui        |
-                   |    Java Swing/AWT    |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |   DownloadManager    |
-                   +----------+-----------+
-                              |
-                +-------------+-------------+
-                |             |             |
-                v             v             v
-          +-----------+ +-----------+ +-----------+
-          | Download  | | Download  | | Download  |
-          |  Task 1   | |  Task 2   | |  Task 3   |
-          +-----+-----+ +-----+-----+ +-----+-----+
-                |             |             |
-                v             v             v
-          +-----------+ +-----------+ +-----------+
-          | HTTP      | | HTTP      | | HTTP      |
-          | Connection| | Connection| | Connection|
-          +-----+-----+ +-----+-----+ +-----+-----+
-                |             |             |
-                v             v             v
-          +-----------+ +-----------+ +-----------+
-          | Local     | | Local     | | Local     |
-          | File A    | | File B    | | File C    |
-          +-----------+ +-----------+ +-----------+
-                |             |             |
-                +-------------+-------------+
-                              |
-                              v
-                   +----------------------+
-                   | Progress Monitoring |
-                   |  & Status Updates   |
-                   +----------+-----------+
-                              |
-                              v
-                   +----------------------+
-                   |      MainGui         |
-                   | Download Table &     |
-                   | Progress Indicators  |
-                   +----------------------+
+                    +----------------------+
+                    |         User         |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |       MainGui        |
+                    |    Java Swing/AWT    |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |   DownloadManager    |
+                    +----------+-----------+
+                               |
+                +--------------+--------------+
+                |              |              |
+                v              v              v
+          +-----------+  +-----------+  +-----------+
+          | Download  |  | Download  |  | Download  |
+          |  Task 1   |  |  Task 2   |  |  Task 3   |
+          +-----+-----+  +-----+-----+  +-----+-----+
+                |              |              |
+                v              v              v
+          +-----------+  +-----------+  +-----------+
+          | HTTP      |  | HTTP      |  | HTTP      |
+          | Connection|  | Connection|  | Connection|
+          +-----+-----+  +-----+-----+  +-----+-----+
+                |              |              |
+                v              v              v
+          +-----------+  +-----------+  +-----------+
+          | Local     |  | Local     |  | Local     |
+          | File A    |  | File B    |  | File C    |
+          +-----------+  +-----------+  +-----------+
+                |              |              |
+                +--------------+--------------+
+                               |
+                               v
+                    +----------------------+
+                    | Progress Monitoring  |
+                    |  & Status Updates    |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |       MainGui        |
+                    | Download Table &     |
+                    | Progress Indicators  |
+                    +----------------------+
 ```
 
 ### Architecture Components
@@ -273,6 +284,15 @@ The `DownloadManager` coordinates multiple download operations, while individual
 | HTTP Connection | Communicates with remote file sources. |
 | File Handling | Saves downloaded content to local storage. |
 | Progress Monitoring | Tracks download progress and provides status updates. |
+
+### Architecture Explanation
+
+1. The user interacts with the application through the main GUI.
+2. The GUI passes the download request to the DownloadManager.
+3. The DownloadManager coordinates the creation and execution of download tasks.
+4. Each DownloadTask establishes its own HTTP connection.
+5. Downloaded data is written to local storage.
+6. Progress information is updated and displayed through the GUI.
 
 ---
 
@@ -299,7 +319,7 @@ Smart-Download-Manager/
 └── ...
 ```
 
-**Note:** This is an illustrative structure. Actual filenames, packages, and directories may differ depending on the repository organization.
+**Note:** This is an illustrative structure based on the components described in this README. Actual filenames, packages, and directories may differ depending on the repository organization.
 
 ### Main Source Files
 
@@ -313,7 +333,7 @@ Smart-Download-Manager/
 
 ## 🔄 Application Workflow
 
-The application follows a straightforward process, from receiving a download URL to saving the file and displaying its progress.
+The application follows a straightforward process, starting with a download URL and ending with the downloaded file being saved locally.
 
 ### Step-by-Step Workflow
 
@@ -321,7 +341,7 @@ The application follows a straightforward process, from receiving a download URL
 2. **Display Interface:** The main graphical window appears.
 3. **Enter URL:** The user provides an HTTP download URL.
 4. **Create Download Task:** A new task is created for the requested file.
-5. **Coordinate Task:** The `DownloadManager` manages the download operation.
+5. **Coordinate Task:** The DownloadManager manages the download operation.
 6. **Execute Download:** The individual task starts independently.
 7. **Establish Connection:** The application connects to the remote file source.
 8. **Read File Data:** Downloaded content is received through the HTTP connection.
@@ -332,38 +352,38 @@ The application follows a straightforward process, from receiving a download URL
 ### Workflow Diagram
 
 ```text
-        User Enters HTTP URL
-                 |
-                 v
-        Create Download Task
-                 |
-                 v
-          DownloadManager
-                 |
-                 v
-        Execute Download Task
-                 |
-                 v
-        Establish HTTP Connection
-                 |
-                 v
-           Read File Data
-                 |
-                 v
-          Save File Locally
-                 |
-                 v
-          Update Progress
-                 |
-                 v
-        Display Status in GUI
+       User Enters HTTP URL
+                |
+                v
+       Create Download Task
+                |
+                v
+         DownloadManager
+                |
+                v
+       Execute Download Task
+                |
+                v
+       Establish HTTP Connection
+                |
+                v
+          Read File Data
+                |
+                v
+         Save File Locally
+                |
+                v
+         Update Progress
+                |
+                v
+       Display Status in GUI
 ```
 
 ---
 
 ## ⚙️ Core Components
 
-The application is divided into components with separate responsibilities.
+The application is divided into components with separate responsibilities. Each component contributes to the overall downloading process.
 
 ### 1. MainGui
 
@@ -469,9 +489,9 @@ Follow these steps to run the project locally.
 
 Make sure you have the following installed:
 
-- Java Development Kit (JDK)
-- Java-compatible IDE, such as IntelliJ IDEA, Eclipse, or NetBeans
-- Git (optional)
+- Java Development Kit (JDK).
+- Java-compatible IDE, such as IntelliJ IDEA, Eclipse, or NetBeans.
+- Git (optional).
 
 ### 1. Clone the Repository
 
@@ -523,6 +543,8 @@ Follow these steps to use Smart Download Manager:
 
 The project includes testing for important parts of its downloading functionality.
 
+Testing helps verify that the application can communicate with remote resources, execute download operations, and save files correctly.
+
 ### Testing Areas
 
 | Testing Area | Purpose |
@@ -539,7 +561,7 @@ Unit tests and the dedicated API testing utility support the validation of core 
 
 ## 🧠 Technical Concepts
 
-The project demonstrates several important software development concepts.
+The project demonstrates several important software development concepts through practical implementation.
 
 | Concept | Application in Project |
 |---|---|
@@ -567,25 +589,28 @@ Through this project, the following practical skills and concepts were developed
 - Designing modular and maintainable software components.
 - Testing and validating application functionality.
 - Applying object-oriented programming principles to a practical project.
+- Understanding how networking and concurrency work together in a desktop application.
 
 ---
 
 ## 🔮 Future Improvements
 
-The application can be extended with additional functionality to improve download management and user experience.
+The application can be extended with additional functionality to improve download management, reliability, and user experience.
 
 Potential enhancements include:
 
-- **Pause and Resume:** Allow users to pause and continue downloads.
-- **Cancel Downloads:** Stop individual download operations.
-- **Retry Mechanism:** Automatically retry failed downloads.
-- **Download Speed Monitoring:** Display the current downloading speed.
-- **Estimated Time Remaining:** Show the estimated time required to complete a download.
-- **Download History:** Maintain a record of previous downloads.
-- **Download Queue:** Organize downloads in a managed queue.
-- **Configurable Storage:** Allow users to choose download locations.
-- **Improved Error Handling:** Handle connection failures and invalid URLs more effectively.
-- **Additional Protocol Support:** Extend downloading support beyond HTTP where appropriate.
+| Enhancement | Description |
+|---|---|
+| Pause and Resume | Allow users to pause and continue downloads where supported by the remote server. |
+| Cancel Downloads | Stop individual download operations. |
+| Retry Mechanism | Automatically retry failed downloads. |
+| Download Speed Monitoring | Display the current downloading speed. |
+| Estimated Time Remaining | Show the estimated time required to complete a download. |
+| Download History | Maintain a record of previous downloads. |
+| Download Queue | Organize downloads in a managed queue. |
+| Configurable Storage | Allow users to choose download locations. |
+| Improved Error Handling | Handle connection failures and invalid URLs more effectively. |
+| Additional Protocol Support | Extend downloading support beyond HTTP where appropriate. |
 
 ---
 
