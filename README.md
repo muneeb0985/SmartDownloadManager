@@ -10,18 +10,18 @@
 </p>
 
 <p align="center">
-  <strong>Concurrent Downloads • Progress Tracking • HTTP Networking • File Management</strong>
+  <strong>Multiple Downloads • Progress Tracking • HTTP Networking • File Management</strong>
 </p>
 
 ---
 
 ## 📌 Overview
 
-The **Smart Download Manager** is a Java-based desktop application developed using Java Swing and AWT. It allows users to download multiple files simultaneously while monitoring the progress of each download independently.
+**Smart Download Manager** is a Java-based desktop application developed using Java Swing and AWT. It allows users to download multiple files simultaneously and monitor the progress of each download independently.
 
-The application uses **multithreading and concurrent processing** to execute multiple download operations without requiring each task to wait for another. HTTP networking is used to retrieve files from online resources, while Java I/O handles saving downloaded files to the local system.
+The application uses **multithreading and concurrent processing** to perform multiple download operations without making one download wait for another. HTTP networking is used to retrieve files from online resources, while Java I/O handles saving downloaded files to local storage.
 
-The project focuses on applying core Java programming concepts, particularly multithreading, networking, file handling, and graphical user interface development.
+The main purpose of this project is to demonstrate practical Java programming concepts, including multithreading, concurrency, HTTP networking, file handling, and graphical user interface development.
 
 This project was developed as part of the **Software Construction & Development** course.
 
@@ -31,20 +31,20 @@ This project was developed as part of the **Software Construction & Development*
 
 | Feature | Description |
 |---|---|
-| Multiple Downloads | Allows multiple files to be downloaded simultaneously. |
-| Multithreading | Executes download operations using separate threads. |
-| Individual Progress Tracking | Tracks the progress of each download independently. |
-| Download Management | Provides centralized management of download tasks. |
-| HTTP Networking | Connects to online resources to retrieve files. |
-| File Handling | Saves downloaded files to the local storage system. |
-| Desktop Interface | Provides a graphical interface using Java Swing and AWT. |
-| Testing Support | Includes unit testing and a dedicated API testing utility. |
+| Multiple Downloads | Download multiple files at the same time. |
+| Multithreading | Execute download operations using separate threads. |
+| Individual Progress Tracking | Monitor the progress of each download independently. |
+| Download Management | Manage multiple download tasks through a central component. |
+| HTTP Networking | Connect to online resources and retrieve files. |
+| File Handling | Save downloaded files to local storage. |
+| Desktop Interface | Provide a graphical interface using Java Swing and AWT. |
+| Testing Support | Include unit testing and a dedicated API testing utility. |
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Core Technologies
+### Technologies Used
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java">
@@ -56,18 +56,18 @@ This project was developed as part of the **Software Construction & Development*
 | Technology | Purpose |
 |---|---|
 | Java | Core application development and business logic. |
-| Java Swing | Development of the graphical user interface. |
-| Java AWT | Provides desktop UI components and functionality. |
-| Multithreading | Executes multiple download operations concurrently. |
-| HTTP Networking | Communicates with online resources to retrieve files. |
-| Java I/O | Handles file creation, reading, and writing operations. |
-| JUnit / Testing Tools | Supports unit testing and application testing. |
+| Java Swing | Building the graphical user interface. |
+| Java AWT | Providing desktop UI components and functionality. |
+| Multithreading | Running multiple download operations concurrently. |
+| HTTP Networking | Communicating with online resources to retrieve files. |
+| Java I/O | Creating files and writing downloaded data. |
+| JUnit / Testing Tools | Supporting unit testing and application testing. |
 
 ---
 
 ## 🏗️ System Architecture
 
-The application follows a modular architecture that separates the graphical interface, download management, and individual download processing.
+The application follows a modular architecture. Each component has a separate responsibility, making the application easier to understand and maintain.
 
 ```text
                   SMART DOWNLOAD MANAGER
@@ -111,31 +111,31 @@ The application follows a modular architecture that separates the graphical inte
 
 **1. MainGui.java**
 
-Responsible for the graphical interface using Java Swing and AWT. It provides the interface through which users interact with the download manager.
+Handles the graphical user interface using Java Swing and AWT. It provides the interface through which users interact with the download manager.
 
 **2. DownloadManager.java**
 
-Manages download tasks and coordinates their execution. It helps organize multiple download operations within the application.
+Manages download tasks and coordinates their execution. It organizes multiple download operations within the application.
 
 **3. HttpDownloadTask.java**
 
-Handles individual file download operations using HTTP networking and Java I/O. Each download task can execute independently through multithreading.
+Handles individual file download operations using HTTP networking and Java I/O. Each download task can execute independently using multithreading.
 
 ---
 
 ## ⚙️ How It Works
 
-The application follows a simple download workflow:
+The application follows a straightforward download process:
 
 1. The user interacts with the application through the graphical interface.
 2. A download request is created for the selected file.
 3. The `DownloadManager` receives and manages the download task.
 4. A separate thread executes the download operation.
 5. `HttpDownloadTask` connects to the online resource and retrieves the file.
-6. Java I/O operations write the downloaded data to local storage.
-7. The application tracks the progress of individual download tasks.
+6. Java I/O writes the downloaded data to local storage.
+7. The application tracks the progress of each download independently.
 
-This process allows multiple downloads to run concurrently rather than waiting for each download to finish before starting another.
+This approach allows multiple files to download concurrently instead of requiring each download to finish before another one starts.
 
 ---
 
@@ -168,13 +168,13 @@ Smart-Download-Manager/
 | `downloads/` | Stores downloaded files. |
 | `README.md` | Contains project documentation. |
 
-*Note: The structure above is illustrative. Actual filenames and directories may vary depending on the project implementation.*
+*Note: This is an illustrative project structure. Actual filenames and directories may vary depending on the implementation.*
 
 ---
 
 ## 🚀 Installation and Setup
 
-Follow these steps to set up and run the application locally.
+Follow these steps to run the application on your local machine.
 
 ### Prerequisites
 
@@ -223,7 +223,7 @@ Alternatively, open `MainGui.java` in your Java IDE and run the main class direc
 
 ## 🧪 Testing
 
-Testing is used to verify the behavior of different application components and download operations.
+Testing helps verify the behavior of application components and download operations.
 
 The project includes the following testing areas:
 
@@ -234,7 +234,7 @@ The project includes the following testing areas:
 | Download Testing | Checks file retrieval and saving operations. |
 | Concurrent Execution Testing | Examines multiple download tasks running simultaneously. |
 
-These testing activities help identify errors and verify that the download functionality works as expected.
+These testing activities help identify errors and check whether the download functionality works as expected.
 
 ---
 
@@ -242,7 +242,7 @@ These testing activities help identify errors and verify that the download funct
 
 ### 1. Multithreading
 
-Multithreading allows multiple download operations to execute at the same time. Each download can run independently instead of blocking other download tasks.
+Multithreading allows multiple download operations to execute at the same time. Each download can run independently without blocking other download tasks.
 
 ### 2. Concurrent Processing
 
@@ -250,7 +250,7 @@ Concurrent processing allows the application to manage multiple download tasks d
 
 ### 3. HTTP Networking
 
-HTTP networking enables the application to communicate with online resources and retrieve files from remote servers.
+HTTP networking allows the application to communicate with online resources and retrieve files from remote servers.
 
 ### 4. File Handling
 
@@ -262,7 +262,7 @@ Java Swing and AWT are used to develop the desktop interface, allowing users to 
 
 ### 6. Modular Programming
 
-The application separates its responsibilities into different components, making the code easier to understand, organize, and maintain.
+The application separates its responsibilities into different components. This makes the code easier to understand, organize, test, and maintain.
 
 ---
 
@@ -270,7 +270,7 @@ The application separates its responsibilities into different components, making
 
 - Develop a desktop-based file download management application.
 - Implement multiple simultaneous download operations.
-- Understand practical implementation of Java multithreading.
+- Understand the practical use of Java multithreading.
 - Apply HTTP networking to retrieve online files.
 - Handle file operations using Java I/O.
 - Develop a graphical interface using Swing and AWT.
